@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Hub</title>
+<meta name="description" content="Décris ton jeu Roblox. On le construit.">
+<meta property="og:title" content="Agent Hub">
+<meta property="og:description" content="Décris ton jeu Roblox. On le construit.">
+<meta name="theme-color" content="#3a66f0">
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Si l'ordinateur demande moins d'animations, la page s'ouvre immobile : un clic sur la scène la lance
+  // (ou ajouter ?anime à l'adresse).
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches && !location.search.includes('anime')) document.documentElement.classList.add('calme');
+</script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Affiché seulement si l'ordinateur ne sait pas afficher la 3D -->
+  <svg class="secours" viewBox="0 0 240 240" aria-hidden="true">
+    <g stroke="#dfe7ff" stroke-width="20"><path d="M58 58 182 182M182 58 58 182"/></g>
+    <g fill="#fff"><circle cx="58" cy="58" r="26"/><circle cx="182" cy="58" r="26"/><circle cx="58" cy="182" r="26"/><circle cx="182" cy="182" r="26"/><circle cx="120" cy="120" r="44"/></g>
+    <circle cx="120" cy="120" r="20" fill="#2348c4"/>
+  </svg>
+
+  <div class="marque">
+    <svg viewBox="0 0 240 240" aria-hidden="true">
+      <g stroke="#fff" stroke-width="20"><path d="M50 50 190 190M190 50 50 190"/></g>
+      <g fill="#fff"><circle cx="50" cy="50" r="30"/><circle cx="190" cy="50" r="30"/><circle cx="50" cy="190" r="30"/><circle cx="190" cy="190" r="30"/><circle cx="120" cy="120" r="50"/></g>
+      <circle cx="120" cy="120" r="23" fill="#3a66f0"/>
+    </svg>
+    Agent Hub
+  </div>
+
+  <main>
+    <h1><span class="phrase"><span class="mot">Décris</span> <span class="mot">ton</span> <span class="mot">jeu</span> <span class="mot">Roblox.</span></span> <span class="phrase"><span class="mot">On</span> <span class="mot">le</span> <span class="mot">construit.</span></span></h1>
+
+    <!-- BOUTON : télécharge AgentHub.zip, le projet complet (recréé par source/creer-zip.ps1).
+         Il est hébergé dans la dernière Release GitHub : pour le mettre à jour, y déposer le nouveau ZIP. -->
+    <a href="https://github.com/mdev83550-code/agent-hub/releases/latest/download/AgentHub.zip" id="telecharger">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fleche" d="M12 3v11m0 0-4.500-4.500M12 14l4.500-4.500"/><path d="M4 16v4h16v-4"/></svg>
+      Télécharger
+    </a>
+  </main>
+
+  <script src="scene.js"></script>
+</body>
+</html>

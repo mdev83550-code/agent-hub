@@ -1,0 +1,87 @@
+:root {
+  --bleu: #3a66f0;
+  --nuit: #0b1a52;
+  --jaune: #ffd02e;
+  --jaune-ombre: #d48f00;
+  --marge: max(5vw, 20px);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bleu);
+  color: #fff;
+  font-family: Rubik, "Arial Rounded MT Bold", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
+
+.marque {
+  position: fixed; top: max(28px, env(safe-area-inset-top)); left: var(--marge);
+  display: flex; align-items: center; gap: 11px;
+  font-weight: 700; font-size: 21px; letter-spacing: -.02em;
+  pointer-events: none;
+}
+.marque svg { width: 32px; height: 32px; }
+
+main {
+  position: fixed; inset: 0; padding: 84px var(--marge) 40px;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  gap: clamp(28px, 5vh, 52px);
+  pointer-events: none;
+}
+h1 {
+  margin: 0; width: min(50vw, 900px);
+  font-weight: 800; font-size: min(7.4vw, 15vh, 148px); line-height: .94; letter-spacing: -.045em;
+}
+.phrase { display: block; }
+.mot { display: inline-block; animation: tombe .62s cubic-bezier(.2, 1.35, .4, 1) backwards; }
+.mot:nth-child(2) { animation-delay: .07s; }
+.mot:nth-child(3) { animation-delay: .14s; }
+.mot:nth-child(4) { animation-delay: .21s; }
+.phrase + .phrase .mot:nth-child(1) { animation-delay: .42s; }
+.phrase + .phrase .mot:nth-child(2) { animation-delay: .49s; }
+.phrase + .phrase .mot:nth-child(3) { animation-delay: .56s; }
+@keyframes tombe { from { transform: translateY(-70vh) rotate(-7deg); } }
+
+/* Le bouton est une brique : il s'enfonce quand on appuie */
+#telecharger {
+  pointer-events: auto; cursor: pointer; border: 0; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 22px 38px 22px 30px; border-radius: 20px;
+  background: var(--jaune); color: var(--nuit);
+  font: 800 clamp(21px, 1.9vw, 29px)/1 Rubik, "Arial Rounded MT Bold", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -.025em;
+  box-shadow: 0 11px 0 var(--jaune-ombre), 0 24px 26px -8px rgb(11 26 82 / .5);
+  transition: transform .16s cubic-bezier(.3, 1.8, .5, 1), box-shadow .16s cubic-bezier(.3, 1.8, .5, 1);
+  animation: tombe .7s .75s cubic-bezier(.2, 1.35, .4, 1) backwards;
+  -webkit-tap-highlight-color: transparent;
+}
+#telecharger svg { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+#telecharger:hover { transform: translateY(-4px); box-shadow: 0 15px 0 var(--jaune-ombre), 0 32px 30px -8px rgb(11 26 82 / .5); }
+#telecharger:active { transform: translateY(9px); box-shadow: 0 2px 0 var(--jaune-ombre), 0 6px 10px -2px rgb(11 26 82 / .5); transition-duration: .05s; }
+#telecharger:focus-visible { outline: 4px solid #fff; outline-offset: 5px; }
+#telecharger:hover .fleche { animation: plonge .7s cubic-bezier(.5, 0, .3, 1) infinite; }
+@keyframes plonge { 0% { transform: translateY(-5px); } 55%, 100% { transform: translateY(1px); } }
+
+.secours { display: none; position: fixed; right: 6vw; top: 50%; width: 38vw; transform: translateY(-50%); }
+.sans3d .secours { display: block; }
+.sans3d #scene { display: none; }
+
+/* Téléphone et fenêtre étroite : la scène en haut, le texte en bas */
+@media (max-aspect-ratio: 1/1) {
+  main { justify-content: flex-end; padding-bottom: max(46px, calc(env(safe-area-inset-bottom) + 34px)); gap: 28px; }
+  h1 { width: 100%; font-size: min(13.6vw, 8.4vh); }
+  #telecharger { font-size: clamp(21px, 5.6vw, 32px); }
+  .secours { width: 60vw; right: 20vw; top: 30%; }
+}
+/* Téléphone couché */
+@media (max-height: 460px) and (min-aspect-ratio: 1/1) {
+  .marque { top: 16px; }
+  main { padding: 56px var(--marge) 24px; gap: 20px; }
+  #telecharger { padding: 14px 24px 14px 20px; border-radius: 15px; font-size: 18px; }
+}
+/* Version immobile, pour les ordinateurs qui demandent moins d'animations */
+.calme .mot, .calme #telecharger, .calme #telecharger:hover .fleche { animation: none; }
+.calme #telecharger { transition: none; }
+.calme #scene { cursor: pointer; }
